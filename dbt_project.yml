@@ -1,0 +1,20 @@
+# rodrigo9541 · 2026-04-10
+# Diario de bordo: meu primeiro projeto dbt "de gente grande". A ideia e rodar no
+# Snowflake em prod mas testar tudo no DuckDB no CI (de graca e em segundos). Mesmos
+# modelos, mesmos testes. dbt mudou minha vida: versiono SQL como versiono codigo.
+name: analytics
+version: "1.0.0"
+config-version: 2
+profile: analytics
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
