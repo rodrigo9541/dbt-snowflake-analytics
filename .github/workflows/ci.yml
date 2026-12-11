@@ -1,0 +1,25 @@
+# rodrigo9541 · 2026-04-20
+# Diario de bordo: o CI que eu mais tenho orgulho. Ele roda "dbt build" INTEIRO no
+# DuckDB: cria os modelos, carrega os seeds e roda TODOS os testes. Se um teste de
+# dado quebrar, o PR fica vermelho. Em prod e Snowflake; aqui e DuckDB, de graca.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install dbt-duckdb
+      - run: dbt build --target duckdb
