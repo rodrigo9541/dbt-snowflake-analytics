@@ -1,0 +1,7 @@
+# rodrigo9541 · 2026-04-10
+# Diario de bordo: o dbt gera muita tralha. Fora com tudo que e artefato de build.
+target/
+dbt_packages/
+logs/
+*.duckdb
+__pycache__/
