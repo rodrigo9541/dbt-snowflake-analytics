@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned, typed orders with USD amounts."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: amount_usd
+        description: "Order amount converted to USD by the to_usd macro."
+        tests: [not_null]
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
