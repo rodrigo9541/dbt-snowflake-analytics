@@ -1,0 +1,4 @@
+# rodrigo9541 · 2026-04-21
+# Diario de bordo: o setup-python no CI usa esse arquivo pra cachear o pip. Sem
+# ele o CI reclama. Detalhe pequeno que me custou um CI vermelho, agora resolvido.
+dbt-duckdb
