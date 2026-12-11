@@ -1,0 +1,5 @@
+order_id,customer_id,status,amount,currency,order_ts
+1001,C1,placed,100.00,BRL,2024-06-01 10:00:00
+1002,C2,DELIVERED,50.00,USD,2024-06-01 11:00:00
+1003,C2,cancelled,20.00,USD,2024-06-01 12:00:00
+1004,C3,PLACED,120.00,EUR,2024-06-01 13:00:00
